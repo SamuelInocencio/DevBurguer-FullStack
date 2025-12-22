@@ -39,7 +39,11 @@ class SessionController {
     }
 
     const token = jwt.sign(
-      { id: existingUser.id, name: existingUser.name, admin: existingUser.admin },
+      {
+        id: existingUser.id,
+        name: existingUser.name,
+        admin: existingUser.admin,
+      },
       authConfig.secret,
       {
         expiresIn: authConfig.expiresIn,

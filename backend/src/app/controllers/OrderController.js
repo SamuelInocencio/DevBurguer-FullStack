@@ -68,7 +68,7 @@ class OrderController {
     const newOrder = await Order.create(order);
 
     return response.status(201).json(newOrder);
-  }  
+  }
 
   async update(request, response) {
     const schema = Yup.object({
