@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { CardProduct } from '../../components/CardProduct';
 import { api } from '../../services/api';
 import { formatPrice } from '../../utils/formatPrice';
@@ -17,7 +17,6 @@ export function Menu() {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
 
-  const navigate = useNavigate();
   const { search } = useLocation();
   const queryParams = new URLSearchParams(search);
 
@@ -80,18 +79,9 @@ export function Menu() {
           <CategoryButton
             key={category.id}
             $isActiveCategory={category.id === activeCategory} //Utilizar o sinal $ ao início da propriedade que será utilizada somente pelo styled components
-            onClick={() => {
-              navigate(
-                {
-                  pathname: '/cardapio',
-                  search: `?categoria=${category.id}`,
-                },
-                {
-                  replace: true,
-                },
-              );
-              setActiveCategory(category.id);
-            }}
+            to={`/cardapio?categoria=${category.id}`}
+            replace
+            onClick={() => setActiveCategory(category.id)}
           >
             {category.name}
           </CategoryButton>

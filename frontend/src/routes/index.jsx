@@ -21,7 +21,7 @@ export function Router() {
     <Routes>
       <Route path="/" element={<UserLayout />}>
         <Route path="/" element={<Home />}></Route>
-        <Route path="/Cardapio" element={<Menu />}></Route>
+        <Route path="/cardapio" element={<Menu />}></Route>
         <Route path="/carrinho" element={<Cart />}></Route>
         <Route path="/checkout" element={<Checkout />}></Route>
         <Route path="/complete" element={<CompletePayment />}></Route>
