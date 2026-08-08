@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 
 const CartContext = createContext({});
 
@@ -11,18 +12,19 @@ export const CartProvider = ({ children }) => {
     let newProductsInCart = [];
 
     if (cartIndex >= 0) {
-      newProductsInCart = cartProducts;
-
-      newProductsInCart[cartIndex].quantity =
-        newProductsInCart[cartIndex].quantity + 1;
+      newProductsInCart = cartProducts.map((prd) => {
+        return prd.id === product.id
+          ? { ...prd, quantity: prd.quantity + 1 }
+          : prd;
+      });
 
       setCartProducts(newProductsInCart);
     } else {
-      product.quantity = 1;
-      newProductsInCart = [...cartProducts, product];
+      newProductsInCart = [...cartProducts, { ...product, quantity: 1 }];
       setCartProducts(newProductsInCart);
     }
     updateLocalStorage(newProductsInCart);
+    toast.success(`${product.name} adicionado ao carrinho!`);
   };
 
   const clearCart = () => {
