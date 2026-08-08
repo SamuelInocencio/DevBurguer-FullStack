@@ -23,8 +23,8 @@ const schema = yup.object({
   name: yup.string().required('Digite o nome do produto'),
   price: yup
     .number()
-    .positive()
-    .required('digite o preço do produto')
+    .positive('O preço deve ser maior que zero')
+    .required('Digite o preço do produto')
     .typeError('Digite o preço do produto'),
   category: yup.object().required('Selecione uma categoria'),
   offer: yup.boolean(),
@@ -75,7 +75,7 @@ export function NewProduct() {
     const productFormData = new FormData();
 
     productFormData.append('name', data.name);
-    productFormData.append('price', data.price);
+    productFormData.append('price', Math.round(data.price * 100));
     productFormData.append('category_id', data.category.id);
     productFormData.append('file', data.file[0]);
     productFormData.append('offer', data.offer);
@@ -102,8 +102,8 @@ export function NewProduct() {
           </InputGroup>
 
           <InputGroup>
-            <Label>Preço</Label>
-            <Input type="number" {...register('price')} />
+            <Label>Preço (R$)</Label>
+            <Input type="number" step="0.01" min="0" {...register('price')} />
             <ErrorMessage>{errors.price?.message}</ErrorMessage>
           </InputGroup>
 
