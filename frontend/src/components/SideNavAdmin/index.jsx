@@ -1,7 +1,7 @@
 import { SignOut } from '@phosphor-icons/react';
 import { useResolvedPath } from 'react-router-dom';
 
-import Logo from '../../assets/Logo.svg';
+import Logo from '../../assets/logo.svg';
 import { useUser } from '../../hooks/UserContext.jsx';
 import { navLinks } from './NavLinks.jsx';
 import { Container, Footer, NavLink, NavLinkContainer } from './styles.js';
