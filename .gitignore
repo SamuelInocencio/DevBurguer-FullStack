@@ -29,6 +29,9 @@ dist-ssr
 #Deploy
 Dockerfile
 
+# Uploads de runtime (em produção vão para volume persistente)
+backend/uploads/
+
 # Node.js
 node_modules/
 npm-debug.log*
