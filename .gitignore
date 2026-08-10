@@ -23,11 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
-#Environment 
-.env 
-
-#Deploy
-Dockerfile
+#Environment
+.env
 
 # Uploads de runtime (em produção vão para volume persistente)
 backend/uploads/
