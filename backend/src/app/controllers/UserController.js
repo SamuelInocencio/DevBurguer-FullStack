@@ -6,11 +6,13 @@ import User from '../models/User.js';
 
 class UserController {
   async store(request, response) {
+    // 'admin' de propósito não está aqui: esta rota é pública, então aceitar o
+    // campo deixaria qualquer um se cadastrar como administrador. A coluna tem
+    // defaultValue false; para promover alguém, alterar direto no banco.
     const schema = Yup.object({
       name: Yup.string().required(),
       email: Yup.string().email().required(),
       password: Yup.string().required().min(6),
-      admin: Yup.boolean(),
     });
 
     try {
@@ -19,7 +21,7 @@ class UserController {
       return response.status(400).json({ error: err.errors });
     }
 
-    const { name, email, password, admin } = request.body;
+    const { name, email, password } = request.body;
 
     const existingUser = await User.findOne({ where: { email } });
 
@@ -34,7 +36,6 @@ class UserController {
       name,
       email,
       password_hash,
-      admin,
     });
     return response.status(201).json({
       id: user.id,

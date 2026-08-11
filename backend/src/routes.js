@@ -40,7 +40,12 @@ routes.post(
   CategoryController.store,
 );
 routes.get('/categories', CategoryController.index);
-routes.put('/categories/:id', upload.single('file'), CategoryController.update);
+routes.put(
+  '/categories/:id',
+  adminMiddleware,
+  upload.single('file'),
+  CategoryController.update,
+);
 
 routes.post('/orders', OrderController.store);
 routes.get('/orders', OrderController.index);
